@@ -1,0 +1,5 @@
+# Absolute screen coordinates, as the tile simulator's touched signal also uses.
+# action: 1 press, 2 drag, 0 release; other actions are ignored.
+touched(int,int,int)  jelly_touch
+# the next finish: jelly, soap bubble, liquid metal, stress map
+nextLook()  jelly_look

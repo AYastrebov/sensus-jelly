@@ -1,0 +1,50 @@
+{
+  "tint": "#ffc4c8",
+  "ink": "#3d060c",
+  "accent": "#a81a28",
+  "headline": "A jelly on your Volvo's Sensus screen, to drag and poke while parked",
+  "lead": "It bends, stretches and dents under your finger, and swings until it rests. In red gel, soap film, liquid metal, or as a map of its own stress.",
+  "hero": {
+    "image": "images/jelly-lean.png",
+    "alt": "A red, see-through moulded jelly with bubbles inside, dragged to the right"
+  },
+  "does": [
+    "Drag it sideways to bend it, up or down to stretch or press it, poke it for a dent, and let go.",
+    "**Next look** goes through jelly, soap bubble, liquid metal and a stress map.",
+    "If the unit is too slow for it, it leaves out smooth edges, then some bubbles, then resolution, and says so."
+  ],
+  "know": [
+    "**No car has run it yet.** It has run in a PC simulator only, so nobody knows yet how fast it is on a unit.",
+    "**Only while parked.** It cannot tell whether the car drives.",
+    "One finger, no sound. It does not go online and asks the car nothing."
+  ],
+  "shots": [
+    {
+      "image": "images/jelly-full.png",
+      "alt": "The jelly at rest in full screen",
+      "caption": "Jelly"
+    },
+    {
+      "image": "images/jelly-soap.png",
+      "alt": "The same body as a soap bubble in all colours",
+      "caption": "Soap bubble"
+    },
+    {
+      "image": "images/jelly-metal.png",
+      "alt": "The same body in chrome",
+      "caption": "Liquid metal"
+    },
+    {
+      "image": "images/jelly-stress.png",
+      "alt": "The same body in white, with blue where it is pressed together and orange where it is pulled",
+      "caption": "Stress map, while dragged"
+    }
+  ],
+  "shots_note": "The pictures and the speed in them are from the simulator on a PC.",
+  "car": {
+    "3.2": "No report yet",
+    "3.0 and 3.1": "No report yet"
+  },
+  "licence": "MIT",
+  "credits": "The springs and the looks owe much to [Booboink](https://github.com/SlimeCodex/Booboink) by SlimeCodex (MIT)."
+}
