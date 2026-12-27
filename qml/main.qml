@@ -155,6 +155,8 @@ Item {
             onPressed: root.touched(1, root.jellyX + mouse.x, root.jellyY + mouse.y)
             onPositionChanged: if (pressed) root.touched(2, root.jellyX + mouse.x, root.jellyY + mouse.y)
             onReleased: root.touched(0, root.jellyX + mouse.x, root.jellyY + mouse.y)
+            // the unit took the finger away (another view came): let go, or the jelly stays held
+            onCanceled: root.touched(0, root.jellyX, root.jellyY)
         }
     }
 

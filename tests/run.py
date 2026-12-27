@@ -79,6 +79,20 @@ def looks():
     return bad
 
 
+def refused():
+    """A look whose program does not link is left out, for good, and the ones after it are still reached."""
+    log, bad, _ = app.unit(
+        'refused', '--refuse-look 1 --state 0.3,4 ' + ' '.join(f'--signal {1.5 + i},nextLook' for i in range(4)) + ' --exit-after 8')
+    want = ['[jelly] look 1\n', '[jelly] the program does not link', '[jelly] look 1 does not work here', '[jelly] look 3\n', '[jelly] look 0\n', '[jelly] look 2\n']
+    at = -1
+    for text in want:                          # 1 is refused and 2 comes instead; then 3, 0, and 2 again without a try of 1
+        at = log.find(text, at + 1)
+        if at < 0: bad.append(f'no {text.strip()!r} in the log, in this order: {[w.strip() for w in want]}'); break
+    if log.count('[jelly] look 1\n') != 1 or log.count('does not link') != 1: bad.append('the refused look was tried again')
+    if 'main.qml gets look 2' not in log: bad.append('the page does not hear which look came instead')
+    return bad
+
+
 def steps():
     """A slow graphics chip: only as much is left out as helps, and nothing if nothing helps."""
     runs = {
@@ -161,6 +175,15 @@ def page():
         if len(item) != 4 or not (8 <= item[2] <= 756 and 575 <= item[3] <= 808):
             p.bad.append(f'touch coordinates are not absolute tile coordinates: {item}')
 
+    if area:                                   # the unit takes the finger away: the page lets go
+        before = len(touches)
+        QTest.mousePress(p.view, Qt.LeftButton, Qt.NoModifier, start)
+        area.canceled.emit()
+        p.app.processEvents()
+        after = [x for x in p.told if x[0] == 'touched'][before:]
+        if not after or after[-1][1] != 0: p.bad.append(f'a cancelled touch does not let go: {after}')
+        QTest.mouseRelease(p.view, Qt.LeftButton, Qt.NoModifier, start)
+
     p.hear('nextLook')
     p.set('nativeReady', 1)
     p.tap('nextLook')
@@ -178,7 +201,7 @@ def page():
     return p.result()
 
 
-results = app.together({'native': native, 'touch': touch, 'looks': looks, 'steps': steps, 'fallback': fallback, 'es2-fallback': es2_fallback})
+results = app.together({'native': native, 'touch': touch, 'looks': looks, 'refused': refused, 'steps': steps, 'fallback': fallback, 'es2-fallback': es2_fallback})
 results.update(app.usual())
 if not app.only or 'page' in app.only:
     results['page'] = page()       # last: Qt wants the first thread

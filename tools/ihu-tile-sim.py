@@ -34,6 +34,12 @@ for option in ('--slow-gpu', '--slow-smooth'):
         at = sys.argv.index(option)
         SLOW[option] = float(sys.argv[at + 1]) / 1000
         del sys.argv[at:at + 2]
+# Test-only: --refuse-look N lets the body program of that look fail to link, as a driver might.
+REFUSE = None
+if '--refuse-look' in sys.argv:
+    at = sys.argv.index('--refuse-look')
+    REFUSE = b'#define LOOK %d\n' % int(sys.argv[at + 1])
+    del sys.argv[at:at + 2]
 NO_PIXELS = 'JELLY_NO_PIXELS' in os.environ           # tests/quick-sim.py
 ES3_NAMES = frozenset(('glGenVertexArrays', 'glBindVertexArray', 'glDeleteVertexArrays', 'glIsVertexArray',
                        'glRenderbufferStorageMultisample', 'glBlitFramebuffer'))
@@ -53,6 +59,7 @@ class JellyTileSim(shared.TileSim):
     def __init__(self, o):
         super().__init__(o)
         self._es3 = None
+        self._refused = set()                 # shaders and programs of the look that --refuse-look names
         # The SDK spec is ES 2 only. These ES 3 calls are resolved by the
         # guest with GetProcAddressW after construction, so add their signatures
         # before the emulator starts and let the shared generic GL dispatcher
@@ -72,6 +79,37 @@ class JellyTileSim(shared.TileSim):
         if NO_ES3 and getattr(self, 'mods', {}).get(mod) == 'libglesv2.dll' and self.wstr(name) in ES3_NAMES:
             return 0
         return super().GetProcAddressW(mod, name, *_)
+
+    def glShaderSource(self, s, n, strs, lens):
+        # the body's shaders alone have v_normal: the backdrop of the look still links
+        if REFUSE and n == 2 and self.cstr(self.r32(strs)) == REFUSE and b'v_normal' in self.cstr(self.r32(strs + 4)):
+            self._refused.add(('shader', s))
+        return super().glShaderSource(s, n, strs, lens)
+
+    def glAttachShader(self, program, shader):
+        if ('shader', shader) in self._refused: self._refused.add(('program', program))
+        return self.gl_call('glAttachShader', (program, shader))
+
+    def glDeleteShader(self, shader):          # the driver gives the name out again
+        self._refused.discard(('shader', shader))
+        return self.gl_call('glDeleteShader', (shader,))
+
+    def glDeleteProgram(self, program):
+        self._refused.discard(('program', program))
+        return self.gl_call('glDeleteProgram', (program,))
+
+    def glGetProgramiv(self, program, pname, out):
+        self.gl_call('glGetProgramiv', (program, pname, out))
+        if pname == 0x8B82 and ('program', program) in self._refused: self.w32(out, 0)      # GL_LINK_STATUS
+
+    def glUseProgram(self, program):
+        if ('program', program) in self._refused: raise S.SimError(f'glUseProgram of the program {program}, which did not link')
+        return self.gl_call('glUseProgram', (program,))
+
+    def q_setProperty_QObject(self, o, name, v, *_):
+        done = super().q_setProperty_QObject(o, name, v)
+        if self.cstr(name) == b'look': print(f"sim: main.qml gets look {self.props['look']}", flush=True)
+        return done
 
     def glDrawElements(self, *args):
         if NO_PIXELS: return None
