@@ -55,14 +55,6 @@ Item {
             color: "#ffffff"
             font.pixelSize: 44
         }
-        Text {
-            anchors.right: parent.right
-            anchors.rightMargin: 24
-            anchors.verticalCenter: parent.verticalCenter
-            text: "beta"
-            color: "#8fb7c4"
-            font.pixelSize: 22
-        }
     }
 
     Rectangle {

@@ -3,7 +3,7 @@
 Everything needed to make this effect again, here or with another engine: the shape, the springs, the bending, the shaders, the edges, and what made it look good.
 The numbers are those of 0.1.0. The code is the authority: `tools/gen_mesh.py`, `host/jelly.c`, `host/shaders.h`.
 
-**What is known and what is not:** all of it was tuned by eye and tested in a PC simulator. No car has run it. The speed on a head unit is unknown.
+**What is known and what is not:** all of it was tuned by eye and tested on a PC, in a simulator and in an emulation of the head unit. No car has run it. The speed on a head unit is unknown.
 
 ## The idea
 

@@ -1,6 +1,6 @@
 # Jelly
 
-A wobbling jelly to drag and poke, for Volvo Sensus head units (IHU, Windows Embedded Compact 7 with Qt 5.1). **Beta: it has run in a PC simulator only, not in a car.**
+A wobbling jelly to drag and poke, for Volvo Sensus head units (IHU, Windows Embedded Compact 7 with Qt 5.1). **No car has run it yet:** it was tried on a PC only, in a simulator and in an emulation of the head unit.
 
 **[A short tour is on its page](https://ayastrebov.github.io/sensus-jelly/).**
 
