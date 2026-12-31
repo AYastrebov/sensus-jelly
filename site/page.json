@@ -6,7 +6,7 @@
   "lead": "It bends, stretches and dents under your finger, and swings until it rests. In red gel, soap film, liquid metal, or as a map of its own stress.",
   "hero": {
     "image": "images/jelly-lean.png",
-    "alt": "A red, see-through moulded jelly with bubbles inside, dragged to the right"
+    "alt": "A red, see-through moulded jelly with bubbles inside, dragged to the right, between the unit's clock and its climate bar"
   },
   "does": [
     "Drag it sideways to bend it, up or down to stretch or press it, poke it for a dent, and let go.",
@@ -40,11 +40,14 @@
       "caption": "Stress map, while dragged"
     }
   ],
-  "shots_note": "The pictures and the speed in them are from the simulator on a PC.",
+  "shots_note": "The unit's own system runs there, so its clock and climate bar are around the app. The speed in them is that of the PC.",
   "car": {
     "3.2": "No report yet",
     "3.0 and 3.1": "No report yet"
   },
   "licence": "MIT",
-  "credits": "The springs and the looks owe much to [Booboink](https://github.com/SlimeCodex/Booboink) by SlimeCodex (MIT)."
+  "credits": "The springs and the looks owe much to [Booboink](https://github.com/SlimeCodex/Booboink) by SlimeCodex (MIT).",
+  "install": [
+    "The app is in the branch `beta` only: under **Repositories**, set the **Branch** button of `AYastrebov/sensus-apps` to `beta` first."
+  ]
 }
