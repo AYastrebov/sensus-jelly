@@ -7,11 +7,11 @@ A wobbling jelly to drag and poke, for Volvo Sensus head units (IHU, Windows Emb
 > [!CAUTION]
 > Unofficial software can permanently damage a head unit. You use this at your own risk, and only while parked.
 
-| At rest | Dragged | Soap bubble | Liquid metal |
-|---|---|---|---|
-| ![Jelly](images/jelly-full.png) | ![Dragged to the side](images/jelly-lean.png) | ![Soap bubble](images/jelly-soap.png) | ![Liquid metal](images/jelly-metal.png) |
+| At rest | Dragged | Soap bubble | Liquid metal | Stress map |
+|---|---|---|---|---|
+| ![Jelly](images/jelly-full.png) | ![Dragged to the side](images/jelly-lean.png) | ![Soap bubble](images/jelly-soap.png) | ![Liquid metal](images/jelly-metal.png) | ![Stress map](images/jelly-stress.png) |
 
-The pictures are from the simulator on a PC, and so is the speed in them.
+The pictures are from the unit's own system in an emulator on a PC, and so is the speed in them.
 
 - Drag it sideways to bend it, up or down to stretch or press it. Poke it for a dent. Let go, and it swings until it rests. One finger.
 - **Next look** goes through jelly, soap bubble, liquid metal and a stress map, which shows where the skin is pulled and pressed.
